@@ -2,6 +2,7 @@ import { categories, products, productById, productUrl, formatPrice, itemDetail,
 import { asset, header, footer, home, catalogControls, catalogGrid, productView } from './views.js';
 
 const page = document.body.dataset.page;
+const fullscreenHome = document.body.dataset.homeLayout === 'fullscreen';
 const main = document.querySelector('#main');
 const dialog = document.querySelector('#dialog');
 const url = new URL(window.location.href);
@@ -140,10 +141,26 @@ function selectSlide(index) {
   }
 }
 
-document.querySelector('#header').innerHTML = header(page);
-document.querySelector('#footer').innerHTML = footer();
+const siteHeader = document.querySelector('#header');
+const homeUrl = fullscreenHome ? './fullscreen.html' : './index.html';
+siteHeader.innerHTML = header(page, homeUrl);
+document.querySelector('#footer').innerHTML = footer(homeUrl);
 
-if (page === 'home') main.innerHTML = home();
+if (page === 'home') main.innerHTML = home(fullscreenHome);
+if (fullscreenHome) {
+  const syncHeaderHeight = () => {
+    document.body.style.setProperty('--fullscreen-header-height', `${siteHeader.getBoundingClientRect().height}px`);
+  };
+  syncHeaderHeight();
+  new ResizeObserver(syncHeaderHeight).observe(siteHeader);
+
+  const content = main.querySelector('.home-content');
+  main.querySelector('.hero').addEventListener('focusin', event => {
+    if (event.target.getBoundingClientRect().bottom > content.getBoundingClientRect().top) {
+      window.scrollTo(0, 0);
+    }
+  });
+}
 if (page === 'catalog') {
   main.innerHTML = catalogControls();
   const category = url.searchParams.get('category');

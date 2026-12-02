@@ -6,14 +6,14 @@ export function icon(file, width, height = width) {
   return `<img src="${asset(file)}" alt="" width="${width}" height="${height}">`;
 }
 
-export function header(page) {
+export function header(page, homeUrl) {
   return `<div class="shell header-inner">
     <nav class="header-nav" aria-label="Основная навигация">
       <a href="./catalog.html">Каталог</a>
-      <a href="./index.html#about">О бренде</a>
-      <a href="./index.html#journal">Блог</a>
+      <a href="${homeUrl}#about">О бренде</a>
+      <a href="${homeUrl}#journal">Блог</a>
     </nav>
-    <a class="wordmark" href="./index.html" aria-label="ТЫЛЮБОВЬ — главная">
+    <a class="wordmark" href="${homeUrl}" aria-label="ТЫЛЮБОВЬ — главная">
       ${icon(page === 'home' ? 'a06dc.svg' : 'cccd9.svg', 160, 21)}<span>ТЫЛЮБОВЬ</span>
     </a>
     <div class="header-actions">
@@ -24,7 +24,7 @@ export function header(page) {
   </div>`;
 }
 
-export function footer() {
+export function footer(homeUrl) {
   return `<div class="shell footer-inner" id="contacts">
     <div class="footer-grid">
       <div class="newsletter">
@@ -40,13 +40,13 @@ export function footer() {
         ${Object.entries(categories).map(([key, category]) => `<a href="${categoryUrl(key)}">${category.name}</a>`).join('')}
       </div>
       <div class="footer-column"><h2>ТЫЛЮБОВЬ</h2>
-        <a href="./index.html#about">О бренде</a><a href="./index.html#journal">Блог</a><span>Контакты</span>
+        <a href="${homeUrl}#about">О бренде</a><a href="${homeUrl}#journal">Блог</a><span>Контакты</span>
       </div>
       <div class="footer-column"><h2>Помощь</h2>
         <span>Доставка и оплата</span><span>Возврат</span><span>Написать нам</span>
       </div>
     </div>
-    <a class="wordmark footer-wordmark" href="./index.html" aria-label="ТЫЛЮБОВЬ — главная">
+    <a class="wordmark footer-wordmark" href="${homeUrl}" aria-label="ТЫЛЮБОВЬ — главная">
       ${icon('37ba4.svg', 1344, 177)}<span>ТЫЛЮБОВЬ</span>
     </a>
     <div class="footer-legal"><span>© ТЫЛЮБОВЬ, 2026</span><span class="socials"><span>Telegram</span><span>VK</span></span><span>Юридическая информация</span></div>
@@ -77,9 +77,8 @@ export function card(product, layout) {
   </article>`;
 }
 
-export function home() {
-  return `<section class="home-opening" aria-label="Новинки и блог">
-    <div class="hero">
+function homeHero() {
+  return `<div class="hero">
       <img class="hero-photo" src="${asset('b967f.png')}" alt="" fetchpriority="high">
       <img class="hero-shade" src="${asset('ddc24.svg')}" alt="" width="1007" height="768">
       <div class="shell hero-inner">
@@ -90,9 +89,11 @@ export function home() {
           ${['Новинки', 'Парфюм', 'Коллекция'].map((name, index) => `<button type="button" aria-label="${name}" data-slide="${index}" aria-pressed="${index === 0}"></button>`).join('')}
         </div>
       </div>
-    </div>
-    <div class="symbol-strip" aria-hidden="true">${Array.from({ length: 8 }, () => icon('ba6e2.svg', 29, 30)).join('')}</div>
-    <section class="journal full-width" id="journal">
+    </div>`;
+}
+
+function homeJournal() {
+  return `<section class="journal full-width" id="journal">
       <div class="journal-media" aria-hidden="true">
         <img class="journal-base" src="${asset('8f7ed.png')}" alt="" loading="lazy">
         <img class="journal-texture" src="${asset('f7d71.svg')}" alt="" width="489" height="627" loading="lazy">
@@ -102,9 +103,11 @@ export function home() {
         <div><h2>Истории о вещах, которые мы создаём, и о том, как они живут в кадре</h2><p>Читайте в нашем блоге</p></div>
         <a href="#editorial" class="button button--outline">Все статьи</a>
       </div></div>
-    </section>
-  </section>
-  <section class="shell home-section home-perfumes">
+    </section>`;
+}
+
+function homeSections() {
+  return `<section class="shell home-section home-perfumes">
     <div class="section-heading"><div><h2>Парфюмы ТЫЛЮБОВЬ</h2><p>Выбирай то, что откликается именно тебе</p></div>
       <a class="inline-link" href="./catalog.html">Смотреть все товары ${icon('09d4a.svg', 16)}</a></div>
     <div class="home-card-grid">${['queen', 'gold', 'platinum'].map(id => card(productById.get(id), 'home')).join('')}</div>
@@ -143,6 +146,18 @@ export function home() {
       </div>
     </div>
   </section>`;
+}
+
+export function home(fullscreen) {
+  if (fullscreen) {
+    return `${homeHero()}<div class="home-content">${homeJournal()}${homeSections()}</div>`;
+  }
+
+  return `<section class="home-opening" aria-label="Новинки и блог">
+    ${homeHero()}
+    <div class="symbol-strip" aria-hidden="true">${Array.from({ length: 8 }, () => icon('ba6e2.svg', 29, 30)).join('')}</div>
+    ${homeJournal()}
+  </section>${homeSections()}`;
 }
 
 export function catalogControls() {

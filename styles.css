@@ -478,3 +478,45 @@ summary::-webkit-details-marker { display: none; }
   .gallery-controls { flex-wrap: wrap; }
   .gallery-caption { order: 1; flex-basis: 100%; min-height: 0; }
 }
+
+/* Полноэкранная главная */
+[data-home-layout="fullscreen"] { --fullscreen-header-height: 86px; }
+
+[data-home-layout="fullscreen"] #header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: white;
+}
+
+[data-home-layout="fullscreen"] #main { gap: 0; padding-bottom: 0; }
+
+[data-home-layout="fullscreen"] .hero {
+  position: sticky;
+  top: var(--fullscreen-header-height);
+  align-self: start;
+  height: calc(100svh - var(--fullscreen-header-height));
+}
+
+[data-home-layout="fullscreen"] .home-content {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--section-gap);
+  padding-bottom: var(--section-gap);
+  background: white;
+}
+
+[data-home-layout="fullscreen"] .home-content .full-width { max-width: none; }
+[data-home-layout="fullscreen"] :is(#main, #journal, #editorial, #about) { scroll-margin-top: var(--fullscreen-header-height); }
+
+@media (min-width: 761px) {
+  [data-home-layout="fullscreen"] .hero-photo { height: 102.46%; }
+  [data-home-layout="fullscreen"] .hero-shade { top: auto; bottom: -40%; }
+  [data-home-layout="fullscreen"] .hero-copy { top: auto; bottom: max(84px, 14%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-home-layout="fullscreen"] .hero { position: relative; top: auto; }
+}

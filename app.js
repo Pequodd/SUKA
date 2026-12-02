@@ -1,5 +1,5 @@
-import { categories, products, productById, productUrl, formatPrice, itemDetail, isPerfume } from './products.js';
-import { asset, header, footer, home, catalogControls, catalogGrid, productView } from './views.js?v=2';
+import { categories, products, productById, formatPrice, itemDetail, isPerfume } from './products.js';
+import { asset, header, footer, home, catalogControls, catalogGrid, productView } from './views.js?v=3';
 
 const page = document.body.dataset.page;
 const fullscreenHome = document.body.dataset.homeLayout === 'fullscreen';
@@ -27,20 +27,8 @@ function saveList(key, value) {
   }
 }
 
-const favorites = new Set(readList('favorites').filter(id => productById.has(id)));
 const cart = new Map(readList('cart').filter(entry => Array.isArray(entry) &&
   productById.get(entry[0])?.availability === 'in-stock' && Number.isSafeInteger(entry[1]) && entry[1] > 0));
-
-function updateFavorites() {
-  for (const button of document.querySelectorAll('[data-favorite]')) {
-    const selected = favorites.has(button.dataset.favorite);
-    button.setAttribute('aria-pressed', String(selected));
-    const action = selected ? 'В избранном' : 'В избранное';
-    button.setAttribute('aria-label', `${action}: ${productById.get(button.dataset.favorite).name}`);
-    const label = button.querySelector('span');
-    if (label) label.textContent = action;
-  }
-}
 
 function updateCart() {
   const count = [...cart.values()].reduce((total, itemCount) => total + itemCount, 0);
@@ -79,28 +67,8 @@ function showPreorder(product) {
     </div>`, 'dialog--product dialog--preorder');
 }
 
-function showCart() {
-  const rows = [...cart].map(([id, count]) => {
-    const product = productById.get(id);
-    return `<li><a href="${productUrl(product)}">${product.name}</a><span>${count} × ${formatPrice(product.price)}</span><button type="button" data-remove="${id}" aria-label="Удалить: ${product.name}">×</button></li>`;
-  }).join('');
-  const total = [...cart].reduce((sum, [id, count]) => sum + productById.get(id).price * count, 0);
-  showDialog(`<h2 id="dialog-title">Корзина</h2>${rows ? `<ul class="dialog-list">${rows}</ul><p><strong>Итого ${formatPrice(total)}</strong></p>` : '<p>Корзина пока пуста.</p>'}`);
-}
-
-function showFavorites() {
-  const rows = [...favorites].map(id => {
-    const product = productById.get(id);
-    return `<li><a href="${productUrl(product)}">${product.name}</a><span>${formatPrice(product.price)}</span></li>`;
-  }).join('');
-  showDialog(`<h2 id="dialog-title">Избранное</h2>${rows ? `<ul class="dialog-list">${rows}</ul>` : '<p>Здесь появятся избранные товары.</p>'}`);
-}
-
-function showSearch() {
-  showDialog(`<h2 id="dialog-title">Поиск</h2><form action="./catalog.html" method="get" class="search-form">
-    <input type="search" name="q" aria-label="Название товара" placeholder="Название товара" required autofocus>
-    <button class="button button--dark" type="submit">Найти</button>
-  </form>`);
+function showPending() {
+  showDialog('<h2 id="dialog-title">Пока не готово</h2>');
 }
 
 function renderCatalog() {
@@ -116,7 +84,6 @@ function renderCatalog() {
   const title = document.querySelector('#catalog-title');
   title.textContent = query ? `Поиск: ${query}` : (categories[category]?.name ?? 'Все товары');
   document.querySelector('#catalog-results').innerHTML = catalogGrid(items, !category && !availability && !sort && !query);
-  updateFavorites();
 }
 
 function selectFrame(index) {
@@ -134,8 +101,15 @@ function selectFrame(index) {
 }
 
 function selectSlide(index) {
-  const slides = ['b967f.png', '7561a.png', 'f6261.png'];
-  main.querySelector('.hero-photo').src = asset(slides[index]);
+  const pagination = main.querySelector('.hero-pagination');
+  const previous = Number(pagination.dataset.active || 0);
+  if (previous === index) return;
+  pagination.dataset.active = index;
+  pagination.dataset.direction = index > previous ? 'forward' : 'backward';
+  pagination.style.setProperty('--slide-index', index);
+  main.querySelectorAll('.hero-slide').forEach((slide, position) => {
+    slide.classList.toggle('is-active', position === index);
+  });
   for (const button of main.querySelectorAll('[data-slide]')) {
     button.setAttribute('aria-pressed', String(Number(button.dataset.slide) === index));
   }
@@ -178,22 +152,15 @@ if (page === 'product') {
   }
 }
 
-updateFavorites();
 updateCart();
 
-const actions = { cart: showCart, favorites: showFavorites, search: showSearch, close: () => dialog.close() };
+const actions = { pending: showPending, close: () => dialog.close() };
 
 document.addEventListener('click', event => {
   const button = event.target.closest('button');
   if (!button) return;
-  const { action, favorite, add, preorder, remove, frame, galleryStep, slide, quantity: step } = button.dataset;
+  const { action, add, preorder, frame, galleryStep, slide, quantity: step } = button.dataset;
   if (action) actions[action]();
-  if (favorite) {
-    if (favorites.has(favorite)) favorites.delete(favorite);
-    else favorites.add(favorite);
-    saveList('favorites', [...favorites]);
-    updateFavorites();
-  }
   if (add) {
     const product = productById.get(add);
     if (product?.availability === 'in-stock') {
@@ -204,13 +171,6 @@ document.addEventListener('click', event => {
     }
   }
   if (preorder) showPreorder(productById.get(preorder));
-  if (remove) {
-    cart.delete(remove);
-    saveList('cart', [...cart]);
-    updateCart();
-    showCart();
-    dialog.querySelector('.dialog-close').focus();
-  }
   if (frame !== undefined) selectFrame(Number(frame));
   if (galleryStep) selectFrame(activeFrame + Number(galleryStep));
   if (slide !== undefined) selectSlide(Number(slide));

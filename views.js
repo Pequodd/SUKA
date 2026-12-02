@@ -17,9 +17,9 @@ export function header(page, homeUrl = './index.html') {
       ${icon(page === 'home' ? 'a06dc.svg' : 'cccd9.svg', 160, 21)}<span>ТЫЛЮБОВЬ</span>
     </a>
     <div class="header-actions">
-      <button type="button" data-action="search">Поиск</button>
-      <button type="button" class="icon-button account-button" aria-label="Личный кабинет" data-action="favorites">${icon('f7dd7.svg', 14, 16)}</button>
-      <button type="button" class="icon-button basket-button" aria-label="Корзина" data-action="cart">${icon('84217.svg', 20)}<span id="cart-count" hidden></span></button>
+      <button type="button" data-action="pending">Поиск</button>
+      <button type="button" class="icon-button account-button" aria-label="Личный кабинет" data-action="pending">${icon('f7dd7.svg', 14, 16)}</button>
+      <button type="button" class="icon-button basket-button" aria-label="Корзина" data-action="pending">${icon('84217.svg', 20)}<span id="cart-count" hidden></span></button>
     </div>
   </div>`;
 }
@@ -54,7 +54,7 @@ export function footer(homeUrl = './index.html') {
 }
 
 export function favorite(product, withText = false) {
-  return `<button type="button" class="${withText ? 'favorite-label' : 'icon-button favorite-icon'}" data-favorite="${product.id}" aria-label="В избранное: ${product.name}" aria-pressed="false">
+  return `<button type="button" class="${withText ? 'favorite-label' : 'icon-button favorite-icon'}" data-action="pending" aria-label="В избранное: ${product.name}">
     ${icon(withText ? '592fa.svg' : '72928.svg', 16, 14)}${withText ? '<span>В избранное</span>' : ''}
   </button>`;
 }
@@ -73,13 +73,20 @@ export function card(product, layout) {
       <div class="card-picture"><img src="${asset(product.image)}" alt="" loading="lazy"></div>
     </a>
     ${feature && preorder ? '' : favorite(product)}
-    ${preorder ? `<button type="button" class="button button--red card-preorder" data-preorder="${product.id}">Оформить предзаказ</button>` : ''}
+    <button type="button" class="button button--red card-purchase" ${preorder ? `data-preorder="${product.id}"` : `data-add="${product.id}"`}>${preorder ? 'Оформить предзаказ' : 'Добавить в корзину'}</button>
   </article>`;
 }
 
 function homeHero() {
   return `<div class="hero">
-      <img class="hero-photo" src="${asset('b967f.png')}" alt="" fetchpriority="high">
+      <div class="hero-slides" aria-hidden="true">
+        <div class="hero-slide hero-diptych is-active">
+          <img src="${asset('0e84b.png')}" alt="" fetchpriority="high">
+          <img src="${asset('60eab.png')}" alt="" fetchpriority="high">
+        </div>
+        <div class="hero-slide"><img class="hero-photo" src="${asset('7561a.png')}" alt=""></div>
+        <div class="hero-slide"><img class="hero-photo" src="${asset('f6261.png')}" alt=""></div>
+      </div>
       <img class="hero-shade" src="${asset('ddc24.svg')}" alt="" width="1007" height="768">
       <div class="shell hero-inner">
         <div class="hero-copy"><h1>Новинки бренда <span>ТЫЛЮБОВЬ</span></h1>

@@ -225,10 +225,10 @@ summary::-webkit-details-marker { display: none; }
     object-fit: contain;
     filter: drop-shadow(4px 8px 4px rgb(32 20 11 / 26%));
   }
-  .card-scene--bags { background-position: right top; }
+  .card-scene--bags { background: #593221 url('./assets/catalog-bags-studio.webp') right center / cover no-repeat; }
   .card-scene--jewelry { background-position: left bottom; }
   .card-scene--lingerie { background-position: right bottom; }
-  .card--medium-chain-bag .card-scene img, .card--chain-clutch .card-scene img { width: 105%; height: 112%; bottom: 0; }
+  .card--medium-chain-bag .card-scene img, .card--chain-clutch .card-scene img { width: 105%; height: 112%; bottom: -3%; }
   .card-scene--jewelry img { width: 120%; height: 102%; bottom: 5%; }
   .card-scene--photo { background: #e4dfd8; }
   .card-scene--photo img { inset: 0; width: 100%; height: 100%; transform: none; object-fit: cover; object-position: center 12%; filter: none; }
@@ -329,8 +329,14 @@ summary::-webkit-details-marker { display: none; }
 .card--feature.card--gold .card-picture { inset: 17.83% 0 10.83%; }
 .card--feature .card-picture img { position: absolute; max-width: none; object-fit: fill; }
 .card--feature.card--gold .card-picture img { top: -7.55%; left: 21.27%; width: 55.75%; height: 117.5%; }
-.card--feature.card--queen .card-picture { inset: 12% 8% 17% 46.7%; }
-.card--feature.card--queen .card-picture img { top: -6.4%; left: 11.6%; width: 74.5%; height: 114.7%; }
+.card--feature.card--queen .card-picture { inset: 11% 8% 2% 46.7%; }
+.card--feature.card--queen .card-picture img {
+  inset: 50% auto auto 50%;
+  width: 100%;
+  height: 112%;
+  transform: translate(-50%, -50%);
+  object-fit: contain;
+}
 .card--feature.card--platinum .card-picture { inset: 25.83% 13.5% 22.17%; }
 .card--feature.card--platinum .card-picture img { top: -8.76%; left: 21.08%; width: 56.39%; height: 119.29%; }
 .catalog-campaign { grid-area: 3 / 1 / 4 / 2; position: relative; overflow: hidden; }

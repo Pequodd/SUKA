@@ -66,11 +66,15 @@ export function card(product, layout) {
   const title = home && product.id === 'gold' ? 'Туалетная вода THOUSUKA Gold' :
     home ? `<span>Туалетная вода THOUSUKA</span>${product.name}` : product.name;
   const formattedTitle = feature && product.id === 'queen' ? 'Queen<br>of Obsession' : title;
+  const alternate = product.gallery?.[1];
   return `<article class="card card--${layout} card--${product.id}">
     <a class="card-link" href="${productUrl(product)}">
       <div class="card-copy"><h3>${formattedTitle}</h3><strong>${formatPrice(product.price)}</strong></div>
       <p class="card-detail">${home ? '50 ml' : itemDetail(product)}</p>
       <div class="card-picture"><img src="${asset(product.image)}" alt="" loading="lazy"></div>
+      ${home ? '' : `<div class="card-scene card-scene--${alternate ? 'photo' : product.category}" aria-hidden="true">
+        <img src="${asset(alternate?.image ?? product.image)}" alt="" loading="lazy" decoding="async">
+      </div>`}
     </a>
     ${feature && preorder ? '' : favorite(product)}
     <button type="button" class="button button--red card-purchase" ${preorder ? `data-preorder="${product.id}"` : `data-add="${product.id}"`}>${preorder ? 'Оформить предзаказ' : 'Добавить в корзину'}</button>
@@ -94,6 +98,7 @@ function homeHero() {
         <a href="./catalog.html" class="button button--red hero-cta">За покупками</a>
         <div class="hero-pagination" aria-label="Слайды">
           ${['Новинки', 'Парфюм', 'Коллекция'].map((name, index) => `<button type="button" aria-label="${name}" data-slide="${index}" aria-pressed="${index === 0}"></button>`).join('')}
+          <button type="button" class="hero-playback" aria-label="Приостановить смену слайдов"><span aria-hidden="true">Ⅱ</span></button>
         </div>
       </div>
     </div>`;

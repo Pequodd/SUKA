@@ -1,5 +1,5 @@
 import { categories, products, productById, formatPrice, itemDetail, isPerfume } from './products.js';
-import { asset, header, footer, home, catalogControls, catalogGrid, productView } from './views.js?v=3';
+import { asset, header, footer, home, catalogControls, catalogGrid, productView } from './views.js?v=4';
 
 const page = document.body.dataset.page;
 const fullscreenHome = document.body.dataset.homeLayout === 'fullscreen';
@@ -115,12 +115,55 @@ function selectSlide(index) {
   }
 }
 
+function initHeroPlayback() {
+  const pagination = main.querySelector('.hero-pagination');
+  const toggle = pagination.querySelector('.hero-playback');
+  const slideCount = pagination.querySelectorAll('[data-slide]').length;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let playing = !reducedMotion.matches;
+  let timer;
+
+  function schedule() {
+    window.clearTimeout(timer);
+    if (!playing || document.hidden) return;
+    timer = window.setTimeout(() => {
+      const current = Number(pagination.dataset.active || 0);
+      selectSlide((current + 1) % slideCount);
+      schedule();
+    }, 6000);
+  }
+
+  function setPlaying(value) {
+    playing = value;
+    const label = playing ? 'Приостановить смену слайдов' : 'Включить смену слайдов';
+    toggle.setAttribute('aria-label', label);
+    toggle.title = label;
+    toggle.firstElementChild.textContent = playing ? 'Ⅱ' : '▶';
+    schedule();
+  }
+
+  pagination.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (button === toggle) setPlaying(!playing);
+    if (button?.hasAttribute('data-slide')) {
+      selectSlide(Number(button.dataset.slide));
+      schedule();
+    }
+  });
+  document.addEventListener('visibilitychange', schedule);
+  reducedMotion.addEventListener('change', () => setPlaying(!reducedMotion.matches));
+  setPlaying(playing);
+}
+
 const siteHeader = document.querySelector('#header');
 const homeUrl = fullscreenHome ? './fullscreen.html' : './index.html';
 siteHeader.innerHTML = header(page, homeUrl);
 document.querySelector('#footer').innerHTML = footer(homeUrl);
 
-if (page === 'home') main.innerHTML = home(fullscreenHome);
+if (page === 'home') {
+  main.innerHTML = home(fullscreenHome);
+  initHeroPlayback();
+}
 if (fullscreenHome) {
   const syncHeaderHeight = () => {
     document.body.style.setProperty('--fullscreen-header-height', `${siteHeader.getBoundingClientRect().height}px`);
@@ -159,7 +202,7 @@ const actions = { pending: showPending, close: () => dialog.close() };
 document.addEventListener('click', event => {
   const button = event.target.closest('button');
   if (!button) return;
-  const { action, add, preorder, frame, galleryStep, slide, quantity: step } = button.dataset;
+  const { action, add, preorder, frame, galleryStep, quantity: step } = button.dataset;
   if (action) actions[action]();
   if (add) {
     const product = productById.get(add);
@@ -173,7 +216,6 @@ document.addEventListener('click', event => {
   if (preorder) showPreorder(productById.get(preorder));
   if (frame !== undefined) selectFrame(Number(frame));
   if (galleryStep) selectFrame(activeFrame + Number(galleryStep));
-  if (slide !== undefined) selectSlide(Number(slide));
   if (step) {
     quantity = Math.max(1, quantity + Number(step));
     document.querySelector('#quantity').textContent = quantity;

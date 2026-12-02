@@ -1,8 +1,7 @@
 import { categories, products, productById, formatPrice, itemDetail, isPerfume } from './products.js?v=2';
-import { asset, header, footer, home, catalogControls, catalogGrid, productView } from './views.js?v=5';
+import { asset, header, footer, home, catalogControls, catalogGrid, productView } from './views.js?v=6';
 
 const page = document.body.dataset.page;
-const fullscreenHome = document.body.dataset.homeLayout === 'fullscreen';
 const main = document.querySelector('#main');
 const dialog = document.querySelector('#dialog');
 const url = new URL(window.location.href);
@@ -155,16 +154,51 @@ function initHeroPlayback() {
   setPlaying(playing);
 }
 
+function initJournalPlayback() {
+  const video = main.querySelector('.journal-video');
+  const toggle = main.querySelector('.journal-playback');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let enabled = !reducedMotion.matches;
+  let inView = false;
+
+  function syncPlayback() {
+    if (enabled && inView && !document.hidden) {
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
+  }
+
+  function syncButton() {
+    toggle.setAttribute('aria-label', video.paused ? 'Воспроизвести фоновое видео' : 'Приостановить фоновое видео');
+    toggle.firstElementChild.textContent = video.paused ? '▶' : 'Ⅱ';
+  }
+
+  toggle.addEventListener('click', () => {
+    enabled = video.paused;
+    syncPlayback();
+  });
+  video.addEventListener('play', syncButton);
+  video.addEventListener('pause', syncButton);
+  document.addEventListener('visibilitychange', syncPlayback);
+  reducedMotion.addEventListener('change', () => {
+    enabled = !reducedMotion.matches;
+    syncPlayback();
+  });
+  new IntersectionObserver(([entry]) => {
+    inView = entry.intersectionRatio >= .1;
+    syncPlayback();
+  }, { threshold: .1 }).observe(video);
+}
+
 const siteHeader = document.querySelector('#header');
-const homeUrl = fullscreenHome ? './fullscreen.html' : './index.html';
-siteHeader.innerHTML = header(page, homeUrl);
-document.querySelector('#footer').innerHTML = footer(homeUrl);
+siteHeader.innerHTML = header(page);
+document.querySelector('#footer').innerHTML = footer();
 
 if (page === 'home') {
-  main.innerHTML = home(fullscreenHome);
+  main.innerHTML = home();
   initHeroPlayback();
-}
-if (fullscreenHome) {
+  initJournalPlayback();
   const syncHeaderHeight = () => {
     document.body.style.setProperty('--fullscreen-header-height', `${siteHeader.getBoundingClientRect().height}px`);
   };

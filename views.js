@@ -6,14 +6,14 @@ export function icon(file, width, height = width) {
   return `<img src="${asset(file)}" alt="" width="${width}" height="${height}">`;
 }
 
-export function header(page, homeUrl = './index.html') {
+export function header(page) {
   return `<div class="shell header-inner">
     <nav class="header-nav" aria-label="Основная навигация">
       <a href="./catalog.html">Каталог</a>
-      <a href="${homeUrl}#about">О бренде</a>
-      <a href="${homeUrl}#journal">Блог</a>
+      <a href="./#about">О бренде</a>
+      <a href="./#journal">Блог</a>
     </nav>
-    <a class="wordmark" href="${homeUrl}" aria-label="ТЫЛЮБОВЬ — главная">
+    <a class="wordmark" href="./" aria-label="ТЫЛЮБОВЬ — главная">
       ${icon(page === 'home' ? 'a06dc.svg' : 'cccd9.svg', 160, 21)}<span>ТЫЛЮБОВЬ</span>
     </a>
     <div class="header-actions">
@@ -24,7 +24,7 @@ export function header(page, homeUrl = './index.html') {
   </div>`;
 }
 
-export function footer(homeUrl = './index.html') {
+export function footer() {
   return `<div class="shell footer-inner" id="contacts">
     <div class="footer-grid">
       <div class="newsletter">
@@ -40,13 +40,13 @@ export function footer(homeUrl = './index.html') {
         ${Object.entries(categories).map(([key, category]) => `<a href="${categoryUrl(key)}">${category.name}</a>`).join('')}
       </div>
       <div class="footer-column"><h2>ТЫЛЮБОВЬ</h2>
-        <a href="${homeUrl}#about">О бренде</a><a href="${homeUrl}#journal">Блог</a><span>Контакты</span>
+        <a href="./#about">О бренде</a><a href="./#journal">Блог</a><span>Контакты</span>
       </div>
       <div class="footer-column"><h2>Помощь</h2>
         <span>Доставка и оплата</span><span>Возврат</span><span>Написать нам</span>
       </div>
     </div>
-    <a class="wordmark footer-wordmark" href="${homeUrl}" aria-label="ТЫЛЮБОВЬ — главная">
+    <a class="wordmark footer-wordmark" href="./" aria-label="ТЫЛЮБОВЬ — главная">
       ${icon('37ba4.svg', 1344, 177)}<span>ТЫЛЮБОВЬ</span>
     </a>
     <div class="footer-legal"><span>© ТЫЛЮБОВЬ, 2026</span><span class="socials"><span>Telegram</span><span>VK</span></span><span>Юридическая информация</span></div>
@@ -107,14 +107,13 @@ function homeHero() {
 function homeJournal() {
   return `<section class="journal full-width" id="journal">
       <div class="journal-media" aria-hidden="true">
-        <img class="journal-base" src="${asset('8f7ed.png')}" alt="" loading="lazy">
-        <img class="journal-texture" src="${asset('f7d71.svg')}" alt="" width="489" height="627" loading="lazy">
-        <img class="journal-top" src="${asset('7561a.png')}" alt="" loading="lazy">
+        <video class="journal-video" src="${asset('journal-video.mp4')}" poster="${asset('journal-poster.webp')}" muted loop playsinline preload="none"></video>
       </div>
       <div class="shell journal-inner"><div class="journal-copy">
         <div><h2>Истории о вещах, которые мы создаём, и о том, как они живут в кадре</h2><p>Читайте в нашем блоге</p></div>
         <a href="#editorial" class="button button--outline">Все статьи</a>
       </div></div>
+      <button type="button" class="journal-playback" aria-label="Воспроизвести фоновое видео"><span aria-hidden="true">▶</span></button>
     </section>`;
 }
 
@@ -160,16 +159,8 @@ function homeSections() {
   </section>`;
 }
 
-export function home(fullscreen) {
-  if (fullscreen) {
-    return `${homeHero()}<div class="home-content">${homeJournal()}${homeSections()}</div>`;
-  }
-
-  return `<section class="home-opening" aria-label="Новинки и блог">
-    ${homeHero()}
-    <div class="symbol-strip" aria-hidden="true">${Array.from({ length: 8 }, () => icon('ba6e2.svg', 29, 30)).join('')}</div>
-    ${homeJournal()}
-  </section>${homeSections()}`;
+export function home() {
+  return `${homeHero()}<div class="home-content">${homeJournal()}${homeSections()}</div>`;
 }
 
 export function catalogControls() {

@@ -1,5 +1,5 @@
-import { categories, products, productById, formatPrice, itemDetail, isPerfume } from './products.js?v=2';
-import { asset, header, footer, home, heroCopy, catalogControls, catalogGrid, productView } from './views.js?v=10';
+import { categories, products, productById, formatPrice, itemDetail, isPerfume } from './products.js?v=3';
+import { asset, header, footer, home, heroCopy, catalogControls, catalogGrid, productView } from './views.js?v=11';
 
 const page = document.body.dataset.page;
 const main = document.querySelector('#main');

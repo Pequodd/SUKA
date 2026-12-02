@@ -1,4 +1,4 @@
-import { categories, products, productById, categoryUrl, productUrl, formatPrice, isPerfume, itemDetail } from './products.js?v=2';
+import { categories, products, productById, categoryUrl, productUrl, formatPrice, isPerfume, itemDetail } from './products.js?v=3';
 
 export const asset = file => `./assets/${file}`;
 
@@ -225,7 +225,7 @@ export function productView(product) {
       </section>
       <div class="product-info">
         <div class="product-intro"><p class="product-type">${perfume ? 'Туалетная вода' : categories[product.category].name}</p><h1>${product.name}</h1>
-          ${product.tagline ? `<p class="product-tagline">${product.tagline}</p><p class="product-note">Временный текст</p>` : ''}</div>
+          ${product.tagline ? `<p class="product-tagline">${product.tagline}</p>` : ''}</div>
         <section class="purchase" aria-label="Заказ">
           <div class="purchase-meta"><strong class="${preorder ? 'preorder-status' : ''}">${preorder ? 'Под заказ' : 'В наличии'}</strong><span>${perfume ? '50 мл' : product.detail}</span></div>
           <p class="purchase-price">${formatPrice(product.price)}</p>
@@ -237,12 +237,9 @@ export function productView(product) {
             ${favorite(product, true)}
           </div>
         </section>
-        ${perfume ? `<div class="product-details">
-          <details open><summary>Описание аромата</summary><p>Туалетная вода THOUSUKA, 50 мл.${product.id === 'queen' ? '<br>Характер аромата — временный текст.' : ''}</p></details>
-          <details><summary>Парфюмерные ноты</summary><p>Описание парфюмерных нот появится позже.</p></details>
-          <details><summary>Состав</summary><p>Информация о составе появится позже.</p></details>
-          <details><summary>Доставка</summary><p>Информация о доставке появится позже.</p></details>
-        </div>` : ''}
+        <div class="product-details">
+          <details open><summary>${perfume ? 'Описание аромата' : 'Описание товара'}</summary><p>${product.description}</p></details>
+        </div>
       </div>
     </div>
   </div>`;

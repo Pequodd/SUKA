@@ -99,7 +99,7 @@ export const heroCopy = [
 function homeHero() {
   return `<div class="hero">
       <div class="hero-slides" aria-hidden="true">
-        <div class="hero-slide hero-slide--gold is-active"><img class="hero-photo hero-photo--gold" src="${asset('hero-perfume-gold.webp')}" alt="" fetchpriority="high"></div>
+        <div class="hero-slide hero-slide--gold is-active"><img class="hero-photo hero-photo--gold" src="${asset('hero-perfume-gold-hd.webp')}" width="2304" height="1038" alt="" fetchpriority="high"></div>
         <div class="hero-slide hero-diptych">
           <img src="${asset('0e84b.png')}" alt="">
           <img src="${asset('60eab.png')}" alt="">

@@ -80,6 +80,7 @@ summary::-webkit-details-marker { display: none; }
 }
 
 .header-nav, .header-actions { display: flex; align-items: center; gap: 24px; }
+.header-nav { font-weight: 600; }
 .header-actions { justify-content: flex-end; gap: 12px; }
 .header-nav a:hover, .header-actions button:first-child:hover, .footer-column a:hover, .breadcrumbs a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .header-actions .icon-button { min-width: 44px; min-height: 44px; }

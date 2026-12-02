@@ -149,6 +149,7 @@ summary::-webkit-details-marker { display: none; }
 .section-heading p { margin-top: 16px; line-height: 1.2; }
 .inline-link { display: inline-flex; gap: 8px; align-items: center; font-size: 14px; }
 .inline-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.home-perfumes .inline-link { margin-inline-start: auto; }
 .home-card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: solid var(--grid-line); border-width: 0 0 1px 1px; }
 .card {
   --card-favorite-size: 44px;

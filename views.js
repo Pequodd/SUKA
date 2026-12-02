@@ -1,4 +1,4 @@
-import { categories, products, productById, categoryUrl, productUrl, formatPrice, isPerfume, itemDetail } from './products.js';
+import { categories, products, productById, categoryUrl, productUrl, formatPrice, isPerfume, itemDetail } from './products.js?v=2';
 
 export const asset = file => `./assets/${file}`;
 
@@ -70,7 +70,7 @@ export function card(product, layout) {
   return `<article class="card card--${layout} card--${product.id}">
     <a class="card-link" href="${productUrl(product)}">
       <div class="card-copy"><h3>${formattedTitle}</h3><strong>${formatPrice(product.price)}</strong></div>
-      <p class="card-detail">${home ? '50 ml' : itemDetail(product)}</p>
+      <p class="card-detail${isPerfume(product) ? ' card-detail--perfume' : ''}">${home ? '50 ml' : itemDetail(product)}</p>
       <div class="card-picture"><img src="${asset(product.image)}" alt="" loading="lazy"></div>
       ${home ? '' : `<div class="card-scene card-scene--${alternate ? 'photo' : product.category}" aria-hidden="true">
         <img src="${asset(alternate?.image ?? product.image)}" alt="" loading="lazy" decoding="async">

@@ -150,6 +150,19 @@ summary::-webkit-details-marker { display: none; }
 .card-link { display: block; height: 100%; }
 .card-link:focus-visible { outline-offset: -3px; }
 .card-copy, .card-detail, .card-purchase, .card .favorite-icon { position: absolute; z-index: 1; }
+.card-copy { top: var(--card-heading-top); left: var(--card-heading-side); }
+.card-detail--perfume {
+  inset: var(--card-heading-top) var(--card-heading-side) auto auto;
+  max-width: var(--card-detail-width);
+  text-align: right;
+}
+.card-purchase {
+  inset: auto 0 0;
+  height: var(--card-action-height);
+  min-height: 0;
+  padding: 3px 4px;
+  z-index: 2;
+}
 
 @media (hover: hover) and (pointer: fine) {
   .card-purchase {
@@ -226,16 +239,19 @@ summary::-webkit-details-marker { display: none; }
 .card .favorite-icon { width: 44px; height: 44px; }
 [data-favorite][aria-pressed="true"] img { filter: invert(17%) sepia(87%) saturate(3300%) hue-rotate(345deg); }
 [data-favorite][aria-pressed="true"] { color: var(--red); }
-.card--home { height: clamp(320px, 29.03vw, 418px); }
-.card--home .card-copy { top: 19px; left: 23px; max-width: calc(100% - 72px); }
+.card--home {
+  --card-heading-top: 19px;
+  --card-heading-side: 23px;
+  --card-action-height: 46px;
+  height: clamp(320px, 29.03vw, 418px);
+}
+.card--home .card-copy { right: calc(var(--card-heading-side) + 48px); }
 .card--home h3 { font-size: 16px; }
 .card--home h3 span { display: block; }
 .card--home strong { margin-top: 12px; letter-spacing: .32px; }
-.card--home .card-detail { top: 84px; left: 23px; color: #757575; font-size: 14px; }
-.card--home.card--gold .card-detail { top: 67px; }
+.card--home .card-detail { color: #757575; font-size: 14px; }
 .card--home .card-picture { width: min(54%, 196px); height: 63%; inset: 29% auto auto 49.45%; transform: translateX(-50%); }
-.card--home .favorite-icon { top: 7px; right: 23px; }
-.card--home .card-purchase { inset: 84% 23px auto; }
+.card--home .favorite-icon { right: var(--card-heading-side); bottom: var(--card-action-height); }
 
 .brand-statement { display: grid; justify-items: center; gap: 16px; text-align: center; }
 .brand-statement p { max-width: 808px; font-size: clamp(22px, 1.944vw, 28px); line-height: 1.1; }
@@ -296,17 +312,24 @@ summary::-webkit-details-marker { display: none; }
 .card--feature.card--gold { grid-area: 1 / 1 / 3 / 2; }
 .card--feature.card--queen { grid-area: 1 / 2 / 2 / 3; }
 .card--feature.card--platinum { grid-area: 2 / 2 / 4 / 3; border-bottom-width: 1px; }
-.card--feature .card-copy { top: 15px; left: 23px; }
+.card--feature {
+  --card-heading-top: 15px;
+  --card-heading-side: 23px;
+  --card-action-height: 54px;
+  --card-detail-width: 155px;
+}
+.card--feature .card-copy, .card--small:has(.card-detail--perfume) .card-copy {
+  right: calc(var(--card-heading-side) + var(--card-detail-width) + 8px);
+  overflow-wrap: anywhere;
+}
 .card--feature h3 { font-size: clamp(28px, 3.125vw, 45px); line-height: 1.12; font-weight: 300; letter-spacing: -1px; }
 .card--feature .card-copy strong { margin-top: 12px; }
-.card--feature .card-detail { left: 23px; bottom: 20px; color: #545254; font-size: 13px; letter-spacing: .2px; }
-.card--feature .favorite-icon { right: 24px; bottom: 12px; }
-.card--feature.card--gold .card-detail { inset: 15px 23px auto auto; }
-.card--feature .card-purchase { inset: auto 0 7.33%; height: 54px; }
+.card--feature .card-detail { padding-top: clamp(2px, .35vw, 5px); color: #545254; font-size: 13px; letter-spacing: .2px; }
+.card--feature .favorite-icon { right: var(--card-heading-side); bottom: var(--card-action-height); }
 .card--feature.card--gold .card-picture { inset: 17.83% 0 10.83%; }
 .card--feature .card-picture img { position: absolute; max-width: none; object-fit: fill; }
 .card--feature.card--gold .card-picture img { top: -7.55%; left: 21.27%; width: 55.75%; height: 117.5%; }
-.card--feature.card--queen .card-picture { inset: 3% 8% 9% 46.7%; }
+.card--feature.card--queen .card-picture { inset: 12% 8% 17% 46.7%; }
 .card--feature.card--queen .card-picture img { top: -6.4%; left: 11.6%; width: 74.5%; height: 114.7%; }
 .card--feature.card--platinum .card-picture { inset: 25.83% 13.5% 22.17%; }
 .card--feature.card--platinum .card-picture img { top: -8.76%; left: 21.08%; width: 56.39%; height: 119.29%; }
@@ -315,12 +338,21 @@ summary::-webkit-details-marker { display: none; }
 .collection-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 64px; border: solid var(--grid-line); border-width: 0 0 1px 1px; }
 .collection-grid h2 { border: solid var(--grid-line); border-width: 1px 1px 0 0; padding: 20px 15px; font-size: clamp(22px, 2.223vw, 32px); font-weight: 300; line-height: 1.2; }
 .collection-grid--filtered { margin-top: 0; }
-.card--small { width: 100%; min-height: 225px; aspect-ratio: 336 / 248; }
-.card--small .card-copy { top: 11px; left: 15px; right: 12px; }
+.card--small {
+  --card-heading-top: 11px;
+  --card-heading-side: 15px;
+  --card-action-height: 40px;
+  --card-detail-width: min(42%, 146px);
+  width: 100%;
+  min-height: 225px;
+  aspect-ratio: 336 / 248;
+}
+.card--small .card-copy { right: var(--card-heading-side); }
 .card--small h3 { font-size: 14px; }
 .card--small strong { margin-top: 5px; }
-.card--small .card-detail { left: 15px; bottom: 16px; font-size: 13px; color: #545254; }
-.card--small .favorite-icon { right: 16px; bottom: 3px; }
+.card--small .card-detail { font-size: 13px; color: #545254; }
+.card--small .card-detail:not(.card-detail--perfume) { left: var(--card-heading-side); bottom: calc(var(--card-action-height) + 3px); }
+.card--small .favorite-icon { right: var(--card-heading-side); bottom: var(--card-action-height); }
 .card--small .card-picture { inset: 17.74% 0 17.33%; }
 .card--small .card-picture img { position: absolute; inset: var(--photo-top, 0) auto auto var(--photo-left, 22%); width: var(--photo-width, 56%); height: var(--photo-height, 100%); max-width: none; object-fit: fill; }
 .card--medium-chain-bag { --photo-top: -23%; --photo-left: 22.17%; --photo-width: 53.35%; --photo-height: 149.6%; }
@@ -330,8 +362,6 @@ summary::-webkit-details-marker { display: none; }
 .card--ruby-ring { --photo-top: -10.56%; --photo-left: 12.95%; --photo-width: 74.1%; --photo-height: 121.12%; }
 .card--lingerie-set { --photo-top: -4.37%; --photo-left: 28.21%; --photo-width: 43.31%; --photo-height: 113.27%; }
 .card--small:is(.card--gold, .card--queen, .card--platinum) .card-picture img { object-fit: contain; }
-.card--small .card-purchase { inset: auto 0 0; min-height: 36px; }
-.card--small:has(.card-purchase) .card-detail, .card--small:has(.card-purchase) .favorite-icon { bottom: 41px; }
 .card--small:has(.card-purchase) .card-picture { bottom: 25%; }
 .empty-state { min-height: 260px; padding-block: 64px; }
 .empty-state a { display: inline-block; margin-top: 16px; text-decoration: underline; }
@@ -419,7 +449,7 @@ summary::-webkit-details-marker { display: none; }
   .hero-copy { top: auto; bottom: 95px; }
   .hero-copy p { max-width: 470px; }
   .catalog-heading { padding-bottom: 42px; }
-  .card--feature .card-purchase { height: 44px; }
+  .card--feature { --card-action-height: 46px; }
   .category { padding-inline: 16px; }
   .gallery-controls { gap: 12px; }
   .gallery-arrows button { width: 40px; height: 40px; }
@@ -460,14 +490,11 @@ summary::-webkit-details-marker { display: none; }
   .section-heading > div { width: 100%; }
   .section-heading p { margin-top: 10px; }
   .home-card-grid, .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .card--home { height: 295px; }
-  .card--home .card-copy { left: 11px; max-width: calc(100% - 47px); }
+  .card--home { --card-heading-side: 11px; height: 295px; }
   .card--home .card-copy h3 { font-size: 14px; }
-  .card--home .card-detail { top: 96px; left: 11px; }
-  .card--home.card--gold .card-detail { top: 96px; }
-  .card--home .favorite-icon { right: 3px; top: 5px; width: 38px; }
+  .card--home .favorite-icon { width: 38px; }
   .card--home .card-picture { width: 70%; height: 58%; top: 38%; }
-  .card--home .card-purchase { inset: auto 8px 8px; font-size: 14px; padding-inline: 4px; }
+  .card--home .card-purchase, .card--small .card-purchase { font-size: 14px; }
   .category { padding: 12px; gap: 12px; }
   .category-picture { height: clamp(112px, 33vw, 225px); }
   .category-caption h3 { font-size: 17px; }
@@ -486,24 +513,28 @@ summary::-webkit-details-marker { display: none; }
   .catalog-tools { flex-wrap: wrap; gap: 16px; }
   .filter-panel { left: 0; right: auto; }
   .perfume-grid { aspect-ratio: auto; grid-template-rows: repeat(3, minmax(118px, 1fr)); }
-  .card--feature .card-copy { top: 8px; left: 10px; }
-  .card--feature h3 { font-size: clamp(21px, 5.2vw, 34px); }
+  .card--feature {
+    --card-heading-top: 8px;
+    --card-heading-side: 10px;
+    --card-action-height: 34px;
+    --card-detail-width: 50px;
+  }
+  .card--feature .card-copy { right: calc(var(--card-heading-side) + var(--card-detail-width) + 4px); }
+  .card--feature h3 { font-size: clamp(16px, 4.8vw, 34px); }
   .card--feature .card-copy strong { margin-top: 5px; font-size: 14px; }
-  .card--feature .card-detail { left: 10px; bottom: 6px; font-size: 10px; }
-  .card--feature.card--gold .card-detail { inset: 60px auto auto 10px; }
+  .card--feature .card-detail { padding-top: 1px; font-size: 10px; }
   .card--feature.card--gold .card-picture { top: 34%; }
-  .card--feature .card-purchase { height: auto; min-height: 31px; bottom: 6%; padding: 5px 2px; font-size: 12px; }
-  .card--feature.card--queen .card-picture { inset: 18% 0 4% 55%; }
+  .card--feature .card-purchase { font-size: 12px; }
+  .card--feature.card--queen .card-picture { inset: 25% 0 15% 55%; }
   .card--feature .card-picture img { object-fit: contain; }
-  .card--feature .favorite-icon { right: 1px; bottom: 0; width: 31px; height: 31px; }
+  .card--feature .favorite-icon { right: 1px; width: 31px; height: 31px; }
   .collection-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 32px; }
   .collection-grid--filtered { margin-top: 0; }
   .collection-grid h2 { font-size: 24px; }
-  .card--small { min-height: 205px; aspect-ratio: auto; }
-  .card--small .card-copy { left: 10px; }
+  .card--small { --card-heading-side: 10px; min-height: 205px; aspect-ratio: auto; }
+  .card--small .card-detail--perfume { font-size: 11px; }
   .card--small .card-picture { inset: 25% 6% 18%; }
   .card--small .card-picture img { inset: 50% auto auto 50%; width: 100%; height: var(--photo-height, 100%); transform: translate(-50%, -50%); object-fit: contain; }
-  .card--small .card-detail { left: 10px; }
   .card--small .favorite-icon { right: 5px; }
 
   .product-page { padding-bottom: 56px; }
@@ -580,9 +611,7 @@ summary::-webkit-details-marker { display: none; }
   [data-home-layout="fullscreen"] .hero { position: relative; top: auto; }
 }
 
-.card--feature:not(.card--gold) .card-purchase { bottom: 58px; }
 @media (max-width: 760px) {
-  .card--feature:not(.card--gold) .card-purchase { bottom: 32px; }
   .card--feature.card--queen { min-height: 180px; }
   .perfume-grid { grid-template-rows: minmax(180px, 1fr) repeat(2, minmax(118px, 1fr)); }
 }

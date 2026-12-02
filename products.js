@@ -55,7 +55,7 @@ export const products = [
 
 export const productById = new Map(products.map(product => [product.id, product]));
 export const isPerfume = product => product.category === 'perfume';
-export const itemDetail = product => isPerfume(product) ? 'Туалетная вода · 50 мл' : product.detail;
+export const itemDetail = product => isPerfume(product) ? 'Туалетная вода · 50\u00a0мл' : product.detail;
 export const productUrl = product => `./product.html?id=${product.id}`;
 export const categoryUrl = category => `./catalog.html?category=${category}`;
 export const formatPrice = value => `${new Intl.NumberFormat('ru-RU').format(value)} ₽`;

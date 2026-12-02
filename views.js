@@ -79,7 +79,7 @@ export function card(product, layout) {
 
 export function home() {
   return `<section class="home-opening" aria-label="Новинки и блог">
-    <div class="hero full-width">
+    <div class="hero">
       <img class="hero-photo" src="${asset('b967f.png')}" alt="" fetchpriority="high">
       <img class="hero-shade" src="${asset('ddc24.svg')}" alt="" width="1007" height="768">
       <div class="shell hero-inner">

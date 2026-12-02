@@ -102,9 +102,9 @@ summary::-webkit-details-marker { display: none; }
 /* Главная */
 [data-page="home"] #main { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--section-gap); padding-bottom: var(--section-gap); }
 .home-opening { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 16px; }
-.hero { position: relative; overflow: hidden; height: clamp(460px, 45.07vw, 649px); color: white; background: var(--coal); }
-.hero-photo { position: absolute; top: -2.46%; left: 50%; width: 102.22%; height: 126.66%; max-width: none; transform: translateX(-50%); object-fit: cover; }
-.hero-shade { position: absolute; top: 22%; left: -13.82%; width: 69.93%; height: auto; }
+.hero { position: relative; overflow: hidden; width: 100%; height: clamp(460px, 45.07vw, 649px); color: white; background: var(--coal); }
+.hero-photo { position: absolute; top: -2.46%; left: 50%; width: 102.22%; height: 126.66%; max-width: none; transform: translateX(-50%); object-fit: cover; object-position: center top; }
+.hero-shade { position: absolute; top: 22%; left: max(-13.82%, calc(50% - 919px)); width: min(69.93%, 1007px); height: auto; }
 .hero-inner { position: relative; height: 100%; }
 .hero-copy { position: absolute; top: 68.57%; left: 0; }
 .hero h1 { font-size: clamp(30px, 3.333vw, 48px); font-weight: 700; line-height: 1.1; }
@@ -139,6 +139,26 @@ summary::-webkit-details-marker { display: none; }
 .card-link { display: block; height: 100%; }
 .card-link:focus-visible { outline-offset: -3px; }
 .card-copy, .card-detail, .card-preorder, .card .favorite-icon { position: absolute; z-index: 1; }
+
+@media (hover: hover) and (pointer: fine) {
+  .card-preorder {
+    transform: translateY(100%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 220ms ease-out, opacity 220ms ease-out;
+  }
+
+  .card:is(:hover, :has(:focus-visible)) .card-preorder {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-preorder { transition: none; }
+}
+
 .card-copy h3 { line-height: 1.12; }
 .card-copy strong { display: block; line-height: 1.1; }
 .card-picture { position: absolute; display: grid; place-items: center; overflow: hidden; }

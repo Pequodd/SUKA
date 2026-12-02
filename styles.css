@@ -178,15 +178,15 @@ summary::-webkit-details-marker { display: none; }
 @media (hover: hover) and (pointer: fine) {
   .card:has(.card-scene) {
     --scene-label: #171518;
-    --scene-shadow: rgb(255 255 255 / 92%);
+    --scene-shadow: none;
   }
   .card:has(.card-scene--bags) {
     --scene-label: #fff;
-    --scene-shadow: rgb(0 0 0 / 90%);
+    --scene-shadow: 0 1px 3px rgb(0 0 0 / 90%), 0 0 8px rgb(0 0 0 / 90%);
   }
   .card:has(.card-scene):is(:hover, :has(:focus-visible)) :is(.card-copy, .card-detail) {
     color: var(--scene-label);
-    text-shadow: 0 1px 3px var(--scene-shadow), 0 0 8px var(--scene-shadow);
+    text-shadow: var(--scene-shadow);
   }
   .card:has(.card-scene):is(:hover, :has(:focus-visible)) .favorite-icon img {
     filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 1px #fff);

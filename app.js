@@ -1,5 +1,5 @@
 import { categories, products, productById, formatPrice, itemDetail, isPerfume } from './products.js?v=2';
-import { asset, header, footer, home, catalogControls, catalogGrid, productView } from './views.js?v=7';
+import { asset, header, footer, home, heroCopy, catalogControls, catalogGrid, productView } from './views.js?v=8';
 
 const page = document.body.dataset.page;
 const main = document.querySelector('#main');
@@ -109,6 +109,12 @@ function selectSlide(index) {
   main.querySelectorAll('.hero-slide').forEach((slide, position) => {
     slide.classList.toggle('is-active', position === index);
   });
+  const hero = main.querySelector('.hero');
+  const copy = heroCopy[index];
+  hero.querySelector('h1').textContent = copy.title;
+  hero.querySelector('.hero-copy p').textContent = copy.description;
+  hero.querySelector('.hero-cta').setAttribute('href', copy.href);
+  hero.classList.toggle('hero--bags', index === 1);
   for (const button of main.querySelectorAll('[data-slide]')) {
     button.setAttribute('aria-pressed', String(Number(button.dataset.slide) === index));
   }
@@ -174,12 +180,14 @@ function initVideoPlayback(section, videoLabel) {
     toggle.firstElementChild.textContent = video.paused ? '▶' : 'Ⅱ';
   }
 
-  toggle.addEventListener('click', () => {
-    enabled = video.paused;
-    syncPlayback();
-  });
-  video.addEventListener('play', syncButton);
-  video.addEventListener('pause', syncButton);
+  if (toggle) {
+    toggle.addEventListener('click', () => {
+      enabled = video.paused;
+      syncPlayback();
+    });
+    video.addEventListener('play', syncButton);
+    video.addEventListener('pause', syncButton);
+  }
   document.addEventListener('visibilitychange', syncPlayback);
   reducedMotion.addEventListener('change', () => {
     enabled = !reducedMotion.matches;
@@ -199,6 +207,7 @@ if (page === 'home') {
   main.innerHTML = home();
   initHeroPlayback();
   initVideoPlayback(main.querySelector('.journal'), 'фоновое видео');
+  initVideoPlayback(main.querySelector('.campaign'));
   initVideoPlayback(main.querySelector('.editorial-bag'), 'видео с сумкой');
   const syncHeaderHeight = () => {
     document.body.style.setProperty('--fullscreen-header-height', `${siteHeader.getBoundingClientRect().height}px`);

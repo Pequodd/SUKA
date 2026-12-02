@@ -81,23 +81,39 @@ export function card(product, layout) {
   </article>`;
 }
 
+const defaultHeroCopy = {
+  title: 'Новинки бренда ТЫЛЮБОВЬ',
+  description: 'Для тех, кто чувствует по‑своему, выбирает по зову сердца и не боится быть заметной',
+  href: './catalog.html',
+};
+
+export const heroCopy = [
+  defaultHeroCopy,
+  {
+    title: 'Лимитированная коллекция сумок',
+    description: 'Аксессуар с характером — дерзкий, самобытный, настоящий, как ты сама',
+    href: categoryUrl('bags'),
+  },
+  defaultHeroCopy,
+];
+
 function homeHero() {
   return `<div class="hero">
       <div class="hero-slides" aria-hidden="true">
-        <div class="hero-slide hero-diptych is-active">
-          <img src="${asset('0e84b.png')}" alt="" fetchpriority="high">
-          <img src="${asset('60eab.png')}" alt="" fetchpriority="high">
+        <div class="hero-slide hero-slide--gold is-active"><img class="hero-photo hero-photo--gold" src="${asset('hero-perfume-gold.webp')}" alt="" fetchpriority="high"></div>
+        <div class="hero-slide hero-diptych">
+          <img src="${asset('0e84b.png')}" alt="">
+          <img src="${asset('60eab.png')}" alt="">
         </div>
-        <div class="hero-slide"><img class="hero-photo" src="${asset('7561a.png')}" alt=""></div>
         <div class="hero-slide"><img class="hero-photo" src="${asset('f6261.png')}" alt=""></div>
       </div>
       <img class="hero-shade" src="${asset('ddc24.svg')}" alt="" width="1007" height="768">
       <div class="shell hero-inner">
-        <div class="hero-copy"><h1>Новинки бренда <span>ТЫЛЮБОВЬ</span></h1>
-          <p>Для тех, кто чувствует по‑своему, выбирает по зову сердца и не боится быть заметной</p></div>
-        <a href="./catalog.html" class="button button--red hero-cta">За покупками</a>
+        <div class="hero-copy"><h1>${heroCopy[0].title}</h1>
+          <p>${heroCopy[0].description}</p></div>
+        <a href="${heroCopy[0].href}" class="button button--red hero-cta">За покупками</a>
         <div class="hero-pagination" aria-label="Слайды">
-          ${['Новинки', 'Парфюм', 'Коллекция'].map((name, index) => `<button type="button" aria-label="${name}" data-slide="${index}" aria-pressed="${index === 0}"></button>`).join('')}
+          ${['Новинки', 'Коллекция сумок', 'Парфюм'].map((name, index) => `<button type="button" aria-label="${name}" data-slide="${index}" aria-pressed="${index === 0}"></button>`).join('')}
           <button type="button" class="hero-playback" aria-label="Приостановить смену слайдов"><span aria-hidden="true">Ⅱ</span></button>
         </div>
       </div>
@@ -135,9 +151,7 @@ function homeSections() {
     </a>`).join('')}</div>
   </section>
   <section class="campaign full-width" id="editorial" aria-label="Кампейн ТЫЛЮБОВЬ">
-    <div class="campaign-image campaign-image--left"><img src="${asset('e8f0a.png')}" alt="" loading="lazy"><img src="${asset('712ae.png')}" alt="" loading="lazy"></div>
-    <div class="campaign-image campaign-image--right"><img src="${asset('6bf60.png')}" alt="" loading="lazy"><img src="${asset('f6261.png')}" alt="" loading="lazy"></div>
-    <a href="./catalog.html" class="button button--red">В каталог</a>
+    <video src="${asset('campaign-video.mp4')}" poster="${asset('campaign-poster.webp')}" width="1280" height="720" aria-label="Парфюмерная съёмка ТЫЛЮБОВЬ" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback></video>
   </section>
   <section class="shell editorial" id="about">
     <div class="editorial-intro">

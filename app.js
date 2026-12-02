@@ -135,7 +135,7 @@ function initHeroPlayback() {
       const current = Number(pagination.dataset.active || 0);
       selectSlide((current + 1) % slideCount);
       schedule();
-    }, 6000);
+    }, 3000);
   }
 
   function setPlaying(value) {

@@ -1,5 +1,5 @@
 import { categories, products, productById, productUrl, formatPrice, itemDetail, isPerfume } from './products.js';
-import { asset, header, footer, home, catalogControls, catalogGrid, productView } from './views.js';
+import { asset, header, footer, home, catalogControls, catalogGrid, productView } from './views.js?v=2';
 
 const page = document.body.dataset.page;
 const fullscreenHome = document.body.dataset.homeLayout === 'fullscreen';

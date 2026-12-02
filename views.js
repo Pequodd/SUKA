@@ -6,7 +6,7 @@ export function icon(file, width, height = width) {
   return `<img src="${asset(file)}" alt="" width="${width}" height="${height}">`;
 }
 
-export function header(page, homeUrl) {
+export function header(page, homeUrl = './index.html') {
   return `<div class="shell header-inner">
     <nav class="header-nav" aria-label="Основная навигация">
       <a href="./catalog.html">Каталог</a>
@@ -24,7 +24,7 @@ export function header(page, homeUrl) {
   </div>`;
 }
 
-export function footer(homeUrl) {
+export function footer(homeUrl = './index.html') {
   return `<div class="shell footer-inner" id="contacts">
     <div class="footer-grid">
       <div class="newsletter">

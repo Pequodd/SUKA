@@ -225,7 +225,9 @@ export function productView(product) {
       </section>
       <div class="product-info">
         <div class="product-intro"><p class="product-type">${perfume ? 'Туалетная вода' : categories[product.category].name}</p><h1>${product.name}</h1>
-          ${product.tagline ? `<p class="product-tagline">${product.tagline}</p>` : ''}</div>
+          ${product.tagline ? `<p class="product-tagline">${product.tagline}</p>` : ''}
+          <p class="product-description">${product.description}</p>
+        </div>
         <section class="purchase" aria-label="Заказ">
           <div class="purchase-meta"><strong class="${preorder ? 'preorder-status' : ''}">${preorder ? 'Под заказ' : 'В наличии'}</strong><span>${perfume ? '50 мл' : product.detail}</span></div>
           <p class="purchase-price">${formatPrice(product.price)}</p>
@@ -238,7 +240,11 @@ export function productView(product) {
           </div>
         </section>
         <div class="product-details">
-          <details open><summary>${perfume ? 'Описание аромата' : 'Описание товара'}</summary><p>${product.description}</p></details>
+          ${perfume ? `<details name="product-details" open><summary>Описание аромата</summary><p>Туалетная вода THOUSUKA, 50 мл.</p></details>
+          <details name="product-details"><summary>Парфюмерные ноты</summary><p>Парфюмерная пирамида уточняется.</p></details>
+          <details name="product-details"><summary>Состав</summary><p>Полный список ингредиентов уточняется.</p></details>` :
+          `<details name="product-details" open><summary>Характеристики</summary><p>${product.detail} в коллекции.</p></details>`}
+          <details name="product-details"><summary>Доставка</summary><p>Доставка в демонстрационной версии сайта недоступна.</p></details>
         </div>
       </div>
     </div>

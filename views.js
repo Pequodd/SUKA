@@ -61,22 +61,19 @@ export function favorite(product, withText = false) {
 
 export function card(product, layout) {
   const preorder = product.availability === 'preorder';
-  const home = layout === 'home';
-  const feature = layout === 'feature';
-  const title = home && product.id === 'gold' ? 'Туалетная вода THOUSUKA Gold' :
-    home ? `<span>Туалетная вода THOUSUKA</span>${product.name}` : product.name;
-  const formattedTitle = feature && product.id === 'queen' ? 'Queen<br>of Obsession' : title;
-  const alternate = product.gallery?.[1];
+  const perfume = isPerfume(product);
+  const title = perfume ? `Туалетная вода THOUSUKA ${product.name}` : product.name;
   return `<article class="card card--${layout} card--${product.id}">
     <a class="card-link" href="${productUrl(product)}">
-      <div class="card-copy"><h3>${formattedTitle}</h3><strong>${formatPrice(product.price)}</strong></div>
-      <p class="card-detail${isPerfume(product) ? ' card-detail--perfume' : ''}">${home ? '50 ml' : itemDetail(product)}</p>
+      <div class="card-copy">
+        <h3>${title}</h3>
+        <strong>${formatPrice(product.price)}</strong>
+        <p class="card-detail">${perfume ? '50 мл' : itemDetail(product)}</p>
+        ${preorder ? '<span class="card-stock">Под заказ</span>' : ''}
+      </div>
       <div class="card-picture"><img src="${asset(product.image)}" alt="" loading="lazy"></div>
-      ${home ? '' : `<div class="card-scene card-scene--${alternate ? 'photo' : product.category}" aria-hidden="true">
-        <img src="${asset(alternate?.image ?? product.image)}" alt="" loading="lazy" decoding="async">
-      </div>`}
     </a>
-    ${feature && preorder ? '' : favorite(product)}
+    ${favorite(product)}
     <button type="button" class="button button--red card-purchase" ${preorder ? `data-preorder="${product.id}"` : `data-add="${product.id}"`}>${preorder ? 'Оформить предзаказ' : 'Добавить в корзину'}</button>
   </article>`;
 }
@@ -114,7 +111,6 @@ function homeHero() {
         <a href="${heroCopy[0].href}" class="button button--red hero-cta">За покупками</a>
         <div class="hero-pagination" aria-label="Слайды">
           ${['Новинки', 'Коллекция сумок', 'Парфюм'].map((name, index) => `<button type="button" aria-label="${name}" data-slide="${index}" aria-pressed="${index === 0}"></button>`).join('')}
-          <button type="button" class="hero-playback" aria-label="Приостановить смену слайдов"><span aria-hidden="true">Ⅱ</span></button>
         </div>
       </div>
     </div>`;
@@ -123,13 +119,12 @@ function homeHero() {
 function homeJournal() {
   return `<section class="journal full-width" id="journal">
       <div class="journal-media" aria-hidden="true">
-        <video class="journal-video" src="${asset('journal-video.mp4')}" poster="${asset('journal-poster.webp')}" muted loop playsinline preload="none"></video>
+        <video class="journal-video" src="${asset('journal-video.mp4')}" poster="${asset('journal-poster.webp')}" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback></video>
       </div>
       <div class="shell journal-inner"><div class="journal-copy">
         <div><h2>Истории о вещах, которые мы создаём, и о том, как они живут в кадре</h2><p>Читайте в нашем блоге</p></div>
         <a href="#editorial" class="button button--outline">Все статьи</a>
       </div></div>
-      <button type="button" class="video-playback journal-playback" aria-label="Воспроизвести фоновое видео"><span aria-hidden="true">▶</span></button>
     </section>`;
 }
 
@@ -161,8 +156,7 @@ function homeSections() {
         <p>Каждая деталь Thousuka — отражение внутренней гармонии, смелости и стремления к самовыражению.</p>
       </div>
       <div class="editorial-crop editorial-bag">
-        <video src="${asset('editorial-bag.mp4')}" poster="${asset('editorial-bag-poster.webp')}" aria-label="Красная сумка ТЫЛЮБОВЬ" muted loop playsinline preload="none"></video>
-        <button type="button" class="video-playback" aria-label="Воспроизвести видео с сумкой"><span aria-hidden="true">▶</span></button>
+        <video src="${asset('editorial-bag.mp4')}" poster="${asset('editorial-bag-poster.webp')}" aria-label="Красная сумка ТЫЛЮБОВЬ" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback></video>
       </div>
     </div>
     <div class="editorial-gallery">

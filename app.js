@@ -1,5 +1,5 @@
 import { categories, products, productById, formatPrice, itemDetail, isPerfume } from './products.js?v=2';
-import { asset, header, footer, home, heroCopy, catalogControls, catalogGrid, productView } from './views.js?v=8';
+import { asset, header, footer, home, heroCopy, catalogControls, catalogGrid, productView } from './views.js?v=9';
 
 const page = document.body.dataset.page;
 const main = document.querySelector('#main');
@@ -122,15 +122,13 @@ function selectSlide(index) {
 
 function initHeroPlayback() {
   const pagination = main.querySelector('.hero-pagination');
-  const toggle = pagination.querySelector('.hero-playback');
   const slideCount = pagination.querySelectorAll('[data-slide]').length;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let playing = !reducedMotion.matches;
   let timer;
 
   function schedule() {
     window.clearTimeout(timer);
-    if (!playing || document.hidden) return;
+    if (reducedMotion.matches || document.hidden) return;
     timer = window.setTimeout(() => {
       const current = Number(pagination.dataset.active || 0);
       selectSlide((current + 1) % slideCount);
@@ -138,61 +136,32 @@ function initHeroPlayback() {
     }, 3000);
   }
 
-  function setPlaying(value) {
-    playing = value;
-    const label = playing ? 'Приостановить смену слайдов' : 'Включить смену слайдов';
-    toggle.setAttribute('aria-label', label);
-    toggle.title = label;
-    toggle.firstElementChild.textContent = playing ? 'Ⅱ' : '▶';
-    schedule();
-  }
-
   pagination.addEventListener('click', event => {
     const button = event.target.closest('button');
-    if (button === toggle) setPlaying(!playing);
     if (button?.hasAttribute('data-slide')) {
       selectSlide(Number(button.dataset.slide));
       schedule();
     }
   });
   document.addEventListener('visibilitychange', schedule);
-  reducedMotion.addEventListener('change', () => setPlaying(!reducedMotion.matches));
-  setPlaying(playing);
+  reducedMotion.addEventListener('change', schedule);
+  schedule();
 }
 
-function initVideoPlayback(section, videoLabel) {
-  const video = section.querySelector('video');
-  const toggle = section.querySelector('.video-playback');
+function initVideoPlayback(video) {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let enabled = !reducedMotion.matches;
   let inView = false;
 
   function syncPlayback() {
-    if (enabled && inView && !document.hidden) {
+    if (!reducedMotion.matches && inView && !document.hidden) {
       video.play().catch(() => {});
     } else {
       video.pause();
     }
   }
 
-  function syncButton() {
-    toggle.setAttribute('aria-label', `${video.paused ? 'Воспроизвести' : 'Приостановить'} ${videoLabel}`);
-    toggle.firstElementChild.textContent = video.paused ? '▶' : 'Ⅱ';
-  }
-
-  if (toggle) {
-    toggle.addEventListener('click', () => {
-      enabled = video.paused;
-      syncPlayback();
-    });
-    video.addEventListener('play', syncButton);
-    video.addEventListener('pause', syncButton);
-  }
   document.addEventListener('visibilitychange', syncPlayback);
-  reducedMotion.addEventListener('change', () => {
-    enabled = !reducedMotion.matches;
-    syncPlayback();
-  });
+  reducedMotion.addEventListener('change', syncPlayback);
   new IntersectionObserver(([entry]) => {
     inView = entry.intersectionRatio >= .1;
     syncPlayback();
@@ -206,9 +175,7 @@ document.querySelector('#footer').innerHTML = footer();
 if (page === 'home') {
   main.innerHTML = home();
   initHeroPlayback();
-  initVideoPlayback(main.querySelector('.journal'), 'фоновое видео');
-  initVideoPlayback(main.querySelector('.campaign'));
-  initVideoPlayback(main.querySelector('.editorial-bag'), 'видео с сумкой');
+  main.querySelectorAll('video').forEach(initVideoPlayback);
   const syncHeaderHeight = () => {
     document.body.style.setProperty('--fullscreen-header-height', `${siteHeader.getBoundingClientRect().height}px`);
   };

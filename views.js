@@ -113,7 +113,7 @@ function homeJournal() {
         <div><h2>Истории о вещах, которые мы создаём, и о том, как они живут в кадре</h2><p>Читайте в нашем блоге</p></div>
         <a href="#editorial" class="button button--outline">Все статьи</a>
       </div></div>
-      <button type="button" class="journal-playback" aria-label="Воспроизвести фоновое видео"><span aria-hidden="true">▶</span></button>
+      <button type="button" class="video-playback journal-playback" aria-label="Воспроизвести фоновое видео"><span aria-hidden="true">▶</span></button>
     </section>`;
 }
 
@@ -146,7 +146,10 @@ function homeSections() {
         <p>Это воплощение элегантности и силы. Бренд, созданный для женщин, уверенно заявляющих о своей уникальности и не боящихся быть в центре внимания. Наш бренд объединяет в себе коллекцию из ароматов, аксессуаров и одежды и постоянно расширяет свои горизонты.</p></div>
         <p>Каждая деталь Thousuka — отражение внутренней гармонии, смелости и стремления к самовыражению.</p>
       </div>
-      <div class="editorial-crop editorial-bag"><img src="${asset('c41dc.png')}" alt="Красная сумка ТЫЛЮБОВЬ" loading="lazy"></div>
+      <div class="editorial-crop editorial-bag">
+        <video src="${asset('editorial-bag.mp4')}" poster="${asset('editorial-bag-poster.webp')}" aria-label="Красная сумка ТЫЛЮБОВЬ" muted loop playsinline preload="none"></video>
+        <button type="button" class="video-playback" aria-label="Воспроизвести видео с сумкой"><span aria-hidden="true">▶</span></button>
+      </div>
     </div>
     <div class="editorial-gallery">
       <div class="editorial-crop editorial-wide"><img src="${asset('9627e.png')}" alt="Бельё и сумка ТЫЛЮБОВЬ" loading="lazy"></div>

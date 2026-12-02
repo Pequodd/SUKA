@@ -1,5 +1,5 @@
 import { categories, products, productById, formatPrice, itemDetail, isPerfume } from './products.js?v=2';
-import { asset, header, footer, home, catalogControls, catalogGrid, productView } from './views.js?v=6';
+import { asset, header, footer, home, catalogControls, catalogGrid, productView } from './views.js?v=7';
 
 const page = document.body.dataset.page;
 const main = document.querySelector('#main');
@@ -154,9 +154,9 @@ function initHeroPlayback() {
   setPlaying(playing);
 }
 
-function initJournalPlayback() {
-  const video = main.querySelector('.journal-video');
-  const toggle = main.querySelector('.journal-playback');
+function initVideoPlayback(section, videoLabel) {
+  const video = section.querySelector('video');
+  const toggle = section.querySelector('.video-playback');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let enabled = !reducedMotion.matches;
   let inView = false;
@@ -170,7 +170,7 @@ function initJournalPlayback() {
   }
 
   function syncButton() {
-    toggle.setAttribute('aria-label', video.paused ? 'Воспроизвести фоновое видео' : 'Приостановить фоновое видео');
+    toggle.setAttribute('aria-label', `${video.paused ? 'Воспроизвести' : 'Приостановить'} ${videoLabel}`);
     toggle.firstElementChild.textContent = video.paused ? '▶' : 'Ⅱ';
   }
 
@@ -198,7 +198,8 @@ document.querySelector('#footer').innerHTML = footer();
 if (page === 'home') {
   main.innerHTML = home();
   initHeroPlayback();
-  initJournalPlayback();
+  initVideoPlayback(main.querySelector('.journal'), 'фоновое видео');
+  initVideoPlayback(main.querySelector('.editorial-bag'), 'видео с сумкой');
   const syncHeaderHeight = () => {
     document.body.style.setProperty('--fullscreen-header-height', `${siteHeader.getBoundingClientRect().height}px`);
   };

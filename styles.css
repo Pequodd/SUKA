@@ -163,21 +163,20 @@ summary::-webkit-details-marker { display: none; }
 .card-copy {
   position: relative;
   z-index: 1;
-  margin: var(--card-heading-top) calc(var(--card-heading-side) + var(--card-favorite-size)) 4px var(--card-heading-side);
+  margin: var(--card-heading-top) var(--card-heading-side) 4px;
   overflow-wrap: anywhere;
 }
 .card-detail { margin-top: 5px; color: #545254; font-size: 14px; }
+.card-price { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 12px; }
 .card-stock {
-  display: inline-block;
-  margin-top: 6px;
-  padding: 3px 9px;
+  padding: 1px 8px;
   border: 1px solid currentColor;
   border-radius: 999px;
   background: white;
   color: var(--red);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.2;
-  text-shadow: none;
+  white-space: nowrap;
 }
 .card-purchase {
   position: absolute;
@@ -207,8 +206,8 @@ summary::-webkit-details-marker { display: none; }
   .card-purchase, .hero-slide, .hero-pagination [data-slide], .hero-pagination::after { transition: none; }
 }
 
-.card-copy h3 { line-height: 1.12; }
-.card-copy strong { display: block; line-height: 1.1; }
+.card-copy h3 { padding-right: var(--card-favorite-size); line-height: 1.12; }
+.card-price strong { line-height: 1.1; white-space: nowrap; }
 .card-picture { position: relative; min-height: 0; overflow: hidden; }
 .card-picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
@@ -232,7 +231,7 @@ summary::-webkit-details-marker { display: none; }
   height: clamp(320px, 29.03vw, 418px);
 }
 .card--home h3 { font-size: 16px; }
-.card--home strong { margin-top: 12px; letter-spacing: .32px; }
+.card--home strong { letter-spacing: .32px; }
 
 .brand-statement { display: grid; justify-items: center; gap: 16px; text-align: center; }
 .brand-statement p { max-width: 808px; font-size: clamp(22px, 1.944vw, 28px); font-weight: 400; line-height: 1.1; }
@@ -296,10 +295,10 @@ summary::-webkit-details-marker { display: none; }
   --card-action-height: 54px;
 }
 .card--feature h3 { font-size: 16px; }
-.card--feature .card-copy strong { margin-top: 12px; }
 @media (min-width: 761px) {
   .card--feature.card--queen .card-link { grid-template-columns: 1fr .9fr; grid-template-rows: minmax(0, 1fr); }
   .card--feature.card--queen .card-copy { margin-right: 0; }
+  .card--feature.card--queen h3 { padding-right: 0; }
   .card--feature.card--queen .card-picture { margin-right: var(--card-heading-side); }
 }
 .catalog-campaign { grid-area: 3 / 1 / 4 / 2; position: relative; overflow: hidden; }
@@ -316,10 +315,10 @@ summary::-webkit-details-marker { display: none; }
   aspect-ratio: 336 / 248;
 }
 .card--small h3 { font-size: 14px; }
-.card--small strong { margin-top: 6px; }
-.card--small .card-detail { font-size: 13px; }
+.card--small .card-price { margin-top: 6px; }
+.card--small .card-stock { padding-inline: 6px; font-size: 13px; }
+.card--small .card-detail { margin-top: 4px; font-size: 13px; }
 .card--small .card-picture { margin-inline: 8%; }
-.card--small :is(.card-detail, .card-stock) { margin-top: 4px; }
 .card--medium-chain-bag .card-picture img,
 .card--chain-clutch .card-picture img,
 .card--ruby-ring .card-picture img { scale: 1.28; }
@@ -469,7 +468,7 @@ summary::-webkit-details-marker { display: none; }
   .perfume-grid { aspect-ratio: auto; min-height: 0; grid-template-rows: minmax(270px, 1fr) repeat(2, minmax(118px, 1fr)); }
   .card--feature { --card-heading-top: 11px; --card-heading-side: 10px; --card-action-height: 34px; }
   .card--feature h3 { font-size: 14px; }
-  .card--feature .card-copy strong { margin-top: 6px; font-size: 14px; }
+  .card--feature .card-price { margin-top: 6px; font-size: 14px; }
   .card--feature .card-purchase { font-size: 12px; }
   .collection-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 32px; }
   .collection-grid--filtered { margin-top: 0; }
@@ -489,6 +488,12 @@ summary::-webkit-details-marker { display: none; }
   .purchase-meta { padding-right: 0; }
   .purchase-actions .button { font-size: 16px; padding-inline: 10px; }
   .product-details { margin-top: 30px; }
+}
+
+@media (max-width: 400px) {
+  .card-price { gap: 4px; font-size: 14px; }
+  .card-price strong { letter-spacing: normal; }
+  .card-stock, .card--small .card-stock { padding-inline: 4px; font-size: 11px; }
 }
 
 @media (max-width: 590px) {

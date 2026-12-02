@@ -67,9 +67,11 @@ export function card(product, layout) {
     <a class="card-link" href="${productUrl(product)}">
       <div class="card-copy">
         <h3>${title}</h3>
-        <strong>${formatPrice(product.price)}</strong>
+        <div class="card-price">
+          <strong>${formatPrice(product.price)}</strong>
+          ${preorder ? '<span class="card-stock">Под заказ</span>' : ''}
+        </div>
         <p class="card-detail">${perfume ? '50 мл' : itemDetail(product)}</p>
-        ${preorder ? '<span class="card-stock">Под заказ</span>' : ''}
       </div>
       <div class="card-picture"><img src="${asset(product.image)}" alt="" loading="lazy"></div>
     </a>

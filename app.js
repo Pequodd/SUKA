@@ -176,14 +176,23 @@ if (page === 'home') {
   main.innerHTML = home();
   initHeroPlayback();
   main.querySelectorAll('video').forEach(initVideoPlayback);
+
+  const hero = main.querySelector('.hero');
+  const content = main.querySelector('.home-content');
+  const syncHeaderGlass = () => {
+    const overlapsHero = window.scrollY > 0 && content.getBoundingClientRect().top > 0;
+    siteHeader.classList.toggle('header--glass', overlapsHero);
+  };
   const syncHeaderHeight = () => {
     document.body.style.setProperty('--fullscreen-header-height', `${siteHeader.getBoundingClientRect().height}px`);
+    syncHeaderGlass();
   };
   syncHeaderHeight();
   new ResizeObserver(syncHeaderHeight).observe(siteHeader);
+  window.addEventListener('scroll', syncHeaderGlass, { passive: true });
+  window.addEventListener('resize', syncHeaderGlass);
 
-  const content = main.querySelector('.home-content');
-  main.querySelector('.hero').addEventListener('focusin', event => {
+  hero.addEventListener('focusin', event => {
     if (event.target.getBoundingClientRect().bottom > content.getBoundingClientRect().top) {
       window.scrollTo(0, 0);
     }
